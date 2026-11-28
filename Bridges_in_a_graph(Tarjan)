@@ -1,0 +1,59 @@
+import java.util.*;
+public class Main{
+    static int t=1;
+  public static void main(String[]args)
+  {
+    Scanner scan=new Scanner(System.in);
+    int N=scan.nextInt();
+    int M=scan.nextInt();
+    Map<Integer,List<Integer>>adjList=new HashMap<>();
+      for(int i=0;i<M;i++)
+      {
+          int u=scan.nextInt();
+          int v=scan.nextInt();
+          adjList.computeIfAbsent(u,k->new ArrayList<>()).add(v);
+          adjList.computeIfAbsent(v,k->new ArrayList<>()).add(u);
+      }
+      boolean[]visited=new boolean[N+1];
+      for(int i=0;i<N;i++)
+      {
+          if(!visited[i])
+          {
+              
+              int parent[]=new int[N+1];
+              parent[i]=-1;
+              int time[]=new int[N+1];
+              t=1;
+              dfs(i,adjList,parent,time,visited);
+          }
+      }
+  }
+    static void dfs(int node,Map<Integer,List<Integer>>adjList,int parent[],int time[],boolean[]visited)
+    {
+        visited[node]=true;
+        time[node]=t;
+        t=t+1;
+        for(int adj:adjList.get(node))
+        {
+            if(!visited[adj])
+            {
+                parent[adj]=node;
+                dfs(adj,adjList,parent,time,visited);
+            }
+        }
+        boolean skipparent=false;
+        for(int adj:adjList.get(node))
+        {
+            if(adj==parent[node] && !skipparent)
+            {
+                skipparent=true;
+                continue;
+            }
+            time[node]=Math.min(time[adj],time[node]);
+        }
+        if(parent[node]!=-1 && time[node]>time[parent[node]])
+        {
+            System.out.println(node+" "+parent[node]);
+        }
+    }
+}
