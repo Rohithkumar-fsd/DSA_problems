@@ -1,0 +1,130 @@
+public class Main {
+    static class State{
+        int rind;
+        int cind;
+        String dir;
+        String prev;
+        State(int rind,int cind,String dir,String prev)
+        {
+            this.rind=rind;
+            this.cind=cind;
+            this.dir=dir;
+            this.prev=prev;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner scan=new Scanner(System.in);
+        int st=scan.nextInt();
+        int end=scan.nextInt();
+        int maxX=scan.nextInt();
+        int maxY=scan.nextInt();
+        scan.nextLine();
+        
+        String cmd=scan.nextLine();
+        String dir=scan.nextLine();
+        System.out.println(cmd+" "+dir);
+        Queue<State>queue=new LinkedList<>();
+        queue.add(new State(st,end,dir,"U"));
+        int ind=0;
+        int rst=0;
+        int rend=0;
+        String rdir="";
+        while(!queue.isEmpty() && ind<=cmd.length()) 
+        {
+            State s=queue.poll();
+            int rind=s.rind;
+            int cind=s.cind;
+            String dir2=s.dir;
+            String prev=s.prev;
+            rst=rind;
+            rend=cind;
+            rdir=dir;
+            if(ind>cmd.length()-1)
+            {
+                break;
+            }
+            // System.out.println(rind+" "+cind+" "+dir2+" "+prev);
+            char ch=cmd.charAt(ind);
+            // System.out.println(ch);
+            if(ch=='L')
+            {
+                if(prev.equals("D"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"R"));
+                }
+                else if(prev.equals("R"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"U"));
+                }
+                else if(prev.equals("U"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"L"));
+                }
+                else{
+                    queue.add(new State(rind,cind,String.valueOf(ch),"D"));
+                }
+            }
+            else if(ch=='R')
+            {
+                if(prev.equals("D"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"L"));
+                }
+                else if(prev.equals("R"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"D"));
+                }
+                else if(prev.equals("U"))
+                {
+                    queue.add(new State(rind,cind,String.valueOf(ch),"R"));
+                }
+                else{
+                    queue.add(new State(rind,cind,String.valueOf(ch),"U"));
+                }
+            }
+            else{
+                
+                if(prev.equals("R"))
+                {
+                    int adjR=rind+1;
+                    int adjC=cind;
+                    if(adjR>=0 && adjC>=0 && adjR<=maxX && adjC<=maxY)
+                    {
+                        queue.add(new State(adjR,adjC,dir2,prev));
+                    }
+                }
+                else if(prev.equals("L")){
+                    int adjR=rind-1;
+                    int adjC=cind;
+                    if(adjR>=0 && adjC>=0 && adjR<=maxX && adjC<=maxY)
+                    {
+                        queue.add(new State(adjR,adjC,dir2,prev));
+                    }
+                }
+                else if(prev.equals("U"))
+                {
+                    if(ind==cmd.length()-1)
+                    {
+                        System.out.println(rind+" "+cind+" "+prev);
+                    }
+                    int adjR=rind;
+                    int adjC=cind+1;
+                    if(adjR>=0 && adjC>=0 && adjR<=maxX && adjC<=maxY)
+                    {
+                        queue.add(new State(adjR,adjC,dir2,prev));
+                    }
+                }
+                else if(prev.equals("D")){
+                    int adjR=rind;
+                    int adjC=cind-1;
+                    if(adjR>=0 && adjC>=0 && adjR<=maxX && adjC<=maxY)
+                    {
+                        queue.add(new State(adjR,adjC,dir2,prev));
+                    }
+                }
+            }
+            ind++;
+        }
+        System.out.println(rst+" "+rend+" "+rdir);
+    }
+}
