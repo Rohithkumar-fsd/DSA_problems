@@ -1,0 +1,20 @@
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scan=new Scanner(System.in);
+        int t=scan.nextInt();
+        while(t-- >0)
+        {
+            long X=scan.nextLong();
+            long Y=scan.nextLong();
+            if(X==0 || Y==0)
+            {
+                System.out.println(Math.max(Math.abs(X),Math.abs(Y)));
+                continue;
+            }
+            long min=Math.min(Math.abs(X),Math.abs(Y));
+            long max=Math.max(Math.abs(Y),Math.abs(X));
+            System.out.println(2*min + max);
+        }
+    }
+}
